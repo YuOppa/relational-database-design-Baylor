@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airline departures</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f7fa;color:#142844;font:16px/1.5 system-ui;margin:0}main{max-width:850px;margin:4vh auto;padding:20px}small{font:bold 13px monospace;color:#00675a;letter-spacing:2px}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-2px;margin:10px 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}article{padding:16px;background:white;border:1px solid #cfdae5;border-top:4px solid #148673;border-radius:8px}b{display:block;margin-bottom:8px}code{font-size:14px}table{border-collapse:collapse;width:100%;text-align:right}td,th{padding:10px 4px;border-bottom:1px solid #c2d4de}th:first-child,td:first-child{text-align:left}select{font:inherit;padding:5px;color:inherit;background:white;border:1px solid #9bb4c7;border-radius:5px}footer{margin-top:24px;color:#46627a;font-size:14px}h2{font-size:21px}
+</style><main><small>RELATIONAL DESIGN</small><h1>Airline departures</h1>
+<p>How many flights left each terminal? In the original spreadsheet, changing the gate count for one terminal meant editing several rows. I separated the data into three tables so each terminal’s gate count lives in one place.</p>
+<section><article><b>Terminal</b><code>terminal_id · PK<br>gates</code></article><article><b>Airline</b><code>airline_id · PK<br>name<br>terminal_id · FK</code></article><article><b>Departures</b><code>flight_date · PK<br>airline_id · PK + FK<br>flights</code></article></section>
+<p>Each airline references one terminal in this model. A date and airline together identify one departure count.</p>
+<h2>Daily totals from the sample data</h2>
+<label>Report date &nbsp;<select><option>Dec 11, 2014</option><option>Dec 12, 2014</option></select></label>
+<table><thead><tr><th>Terminal</th><th>Gates</th><th>Departures</th></tr></thead><tbody></tbody></table>
+<p>The first day has no flights recorded for Terminal C. The report keeps that row visible so both days can be compared.</p>
+<footer>Interactive view of precomputed SQLite results reconstructed from my normalization exercise. The original deliverable was a spreadsheet and written analysis.</footer></main>
+<script>
+const date=document.querySelector('select');
+function show(){const rows=[['A',20],['B',15],['C',15],['Total',50]],values=[[62,26,0,88],[29,20,17,66]][date.selectedIndex];
+document.querySelector('tbody').innerHTML=rows.map(([t,g],i)=>'<tr><td>'+t+'</td><td>'+g+'</td><td>'+values[i]+'</td></tr>').join('')}
+date.onchange=show;show();
+</script></html>
